@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+ymca_events_raw.csv
+ymca_events_no_signal.csv
+data/ymca_slugs.json
+data/ymca_grid_done.json
+scripts/_*.py
+*.html
