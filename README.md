@@ -6,7 +6,7 @@ All US YMCA locations with coordinates, hours, phone, and website. Scraped from 
 
 **Live data:** https://mission-mischief.github.io/ymca-events/data/ymcas.json
 
-**Records:** 1,864 — manual refresh only
+**Records:** 1,864 — static dataset, no auto-refresh
 
 ---
 
@@ -56,20 +56,9 @@ All US YMCA locations with coordinates, hours, phone, and website. Scraped from 
 
 ---
 
-## Refresh
-
-Manual trigger only via GitHub Actions (`workflow_dispatch`). Requires Chrome/Selenium — bypasses Cloudflare on ymca.org.
-
-```bash
-pip install requests beautifulsoup4 lxml selenium
-python scripts/fetch_ymca_locations.py
-```
-
----
-
 ## Data source
 
-Scraped from [ymca.org](https://www.ymca.org/find-your-y).
+Scraped from [ymca.org](https://www.ymca.org/find-your-y) using Selenium. Static dataset — re-scrape manually if needed using `scripts/fetch_ymca_locations.py`.
 
 ---
 
