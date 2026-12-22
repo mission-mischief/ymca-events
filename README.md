@@ -1,43 +1,67 @@
-# missionmischief-ymca
+# ymca-events
 
-YMCA locations + community events. Scraped monthly from ymca.net and individual YMCA websites.
+Standalone data repo for [Mission Mischief](https://missionmischief.online) — a community discovery game that sends players on real-world missions at real nearby locations.
 
-## Data
+All US YMCA locations with coordinates, hours, phone, and website. Scraped from ymca.org.
 
-- `data/ymcas.json` — all US YMCA locations with lat/lng/website
-- `data/events.json` — upcoming events, schema matches city-events
+**Live data:** https://mission-mischief.github.io/ymca-events/data/ymcas.json
 
-## Schema — events.json
+**Records:** 1,864 — static dataset, no auto-refresh
+
+---
+
+## Schema
 
 ```json
 {
-  "id": "ymcaevt_ymca_tx_..._00001",
-  "ymca_id": "ymca_tx_...",
-  "name": "Free Family Swim Night",
-  "startDate": "2025-08-01T18:00:00",
-  "endDate": "2025-08-01T20:00:00",
-  "location": "Main Pool",
-  "address": "Main Pool",
-  "lat": 30.2672,
-  "lng": -97.7431,
-  "city": "Austin",
-  "state": "TX",
-  "ymca_name": "Austin YMCA",
-  "maps_url": "https://www.google.com/maps/search/?api=1&query=...",
-  "event_url": "https://...",
-  "source": "daxko_api"
+  "id": "ymca_fl_n_miami_ymca",
+  "nid": "8579",
+  "slug": "/locations/downtown-miami-ymca",
+  "name": "Downtown Miami YMCA",
+  "type": "ymca",
+  "subtype": "ymca",
+  "address": "200 S Biscayne Blvd, Suite 15A",
+  "city": "Miami",
+  "state": "FL",
+  "zip": "33131",
+  "lat": 25.7722,
+  "lng": -80.188131,
+  "phone": "+1 305-779-9622",
+  "website": "https://ymcasouthflorida.org/downtownmiamiy/",
+  "hours": "Hours of Operation | Mon - Sun: | Closed",
+  "hasEvents": false,
+  "lastUpdated": "2026-12-20"
 }
 ```
 
-## Refresh
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | `ymca_{state}_{name_slug}` |
+| `nid` | string | YMCA internal node ID |
+| `slug` | string | ymca.org URL path |
+| `name` | string | |
+| `type` | string | Always `ymca` |
+| `subtype` | string | Always `ymca` |
+| `address` | string\|null | |
+| `city` | string\|null | |
+| `state` | string\|null | |
+| `zip` | string\|null | |
+| `lat` | number | |
+| `lng` | number | |
+| `phone` | string\|null | |
+| `website` | string\|null | |
+| `hours` | string\|null | Raw hours string from ymca.org |
+| `hasEvents` | boolean | Always `false` |
+| `lastUpdated` | string | ISO date |
 
-Monthly via GitHub Actions. Manual trigger available in Actions tab.
+---
 
-## Scripts
+## Data source
 
-```bash
-pip install requests beautifulsoup4 lxml
-python scripts/fetch_ymca_locations.py   # scrape ymca.net → data/ymcas.json
-python scripts/fetch_ymca_events.py      # scrape each YMCA site → ymca_events_raw.csv
-python scripts/transform.py              # → data/events.json
-```
+Scraped from [ymca.org](https://www.ymca.org/find-your-y) using Selenium. Static dataset — re-scrape manually if needed using `scripts/fetch_ymca_locations.py`.
+
+---
+
+## License
+
+MIT © 2026 Loyal9 LLC
